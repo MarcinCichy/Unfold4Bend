@@ -1,6 +1,6 @@
 import sys
-from PyQt5.QtWidgets import QApplication, QMainWindow, QWidget, QHBoxLayout, QVBoxLayout, QListWidget, QLabel, QComboBox
-
+from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QHBoxLayout, QVBoxLayout,
+                             QListWidget, QLabel, QComboBox, QSpacerItem, QSizePolicy)
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -15,26 +15,29 @@ class MainWindow(QMainWindow):
         # Lewa część: Opcje
         self.optionsLayout = QVBoxLayout()
 
-        # Combo box dla gatunków stali
-        self.steelTypeComboBox = QComboBox()
-        self.steelTypeComboBox.addItems(["czarna", "nierdzewna", "aluminium"])
-        self.steelTypeComboBox.setMaximumWidth(80)
-        self.optionsLayout.addWidget(QLabel("Gatunek stali:"))
-        self.optionsLayout.addWidget(self.steelTypeComboBox)
+        # Funkcja pomocnicza do tworzenia combo boxów z etykietami
+        def createComboBoxWithLabel(labelText, items, maxWidth):
+            layout = QVBoxLayout()  # Teraz używamy QVBoxLayout
+            label = QLabel(labelText)
+            comboBox = QComboBox()
+            comboBox.addItems(items)
+            comboBox.setMaximumWidth(maxWidth)
+            layout.addWidget(label)
+            layout.addWidget(comboBox)
+            return layout, comboBox
 
-        # Combo box dla grubości blachy
-        self.sheetThicknessComboBox = QComboBox()
-        self.sheetThicknessComboBox.addItems(["0,5", "0,8", "1", "1,5", "2", "2,5", "3", "4", "5", "6", "8", "10"])
-        self.steelTypeComboBox.setMaximumWidth(40)
-        self.optionsLayout.addWidget(QLabel("Grubość blachy:"))
-        self.optionsLayout.addWidget(self.sheetThicknessComboBox)
+        # Tworzenie i dodawanie combo boxów
+        steelTypeLayout, self.steelTypeComboBox = createComboBoxWithLabel(
+            "Gatunek stali:", ["czarna", "nierdzewna", "aluminium"], 120)
+        self.optionsLayout.addLayout(steelTypeLayout)
 
-        # Combo box dla wyboru matrycy
-        self.matrixChoiceComboBox = QComboBox()
-        self.matrixChoiceComboBox.addItems(["V10", "V16", "V24", "V50", "V63"])
-        self.steelTypeComboBox.setMaximumWidth(40)
-        self.optionsLayout.addWidget(QLabel("Matryca:"))
-        self.optionsLayout.addWidget(self.matrixChoiceComboBox)
+        sheetThicknessLayout, self.sheetThicknessComboBox = createComboBoxWithLabel(
+            "Grubość blachy (mm):", ["0,5", "0,8", "1", "1,5", "2", "2,5", "3", "4", "5", "6", "8", "10"], 40)
+        self.optionsLayout.addLayout(sheetThicknessLayout)
+
+        matrixChoiceLayout, self.matrixChoiceComboBox = createComboBoxWithLabel(
+            "Wybór matrycy:", ["V10", "V16", "V24", "V50", "V63"], 50)
+        self.optionsLayout.addLayout(matrixChoiceLayout)
 
         self.optionsLayout.addStretch()  # Dodatkowa przestrzeń na dole
         # Środkowa część: Wyświetlanie rysunków
