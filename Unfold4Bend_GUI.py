@@ -1,6 +1,8 @@
 import sys
 from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QHBoxLayout, QVBoxLayout,
-                             QListWidget, QLabel, QComboBox, QSpacerItem, QSizePolicy)
+                             QListWidget, QLabel, QComboBox, QSpacerItem, QSizePolicy, QPushButton, QFileDialog)
+from OpenFileDialog import OpenFileDialog
+
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -46,9 +48,17 @@ class MainWindow(QMainWindow):
         self.displayLayout.addWidget(self.displayLabel)
         self.displayLayout.addStretch()  # Pozwala na rozciąganie się pionowo
 
-        # Prawa część: Lista rysunków
+        # Prawa część: Lista rysunków  i przycisk do otwierania pliku
+        self.dxfListLayout = QVBoxLayout()
         self.dxfList = QListWidget()
-        self.dxfList.addItems(["Rysunek1.dxf", "Rysunek2.dxf"])  # Przykładowe dane
+        self.dxfList.addItems(["Rysunek1.dxf", "Rysunek2.dxf"])
+        self.dxfListLayout.addWidget(self.dxfList)
+
+
+        self.openFileButton = QPushButton("Open File")
+        # self.openFileButton.clicked.connect(self.open_file_dialog)
+        self.openFileButton.clicked.connect(self.openFileDialog)
+        self.dxfListLayout.addWidget(self.openFileButton)
 
         # Dodajemy sekcje do głównego układu z proporcjami
         self.mainLayout.addLayout(self.optionsLayout, 1)  # Opcje (1 część)
@@ -58,6 +68,13 @@ class MainWindow(QMainWindow):
         # Ustawienia okna
         self.setWindowTitle("Przeglądarka rysunków DXF")
         self.resize(800, 600)  # Startowy rozmiar okna
+
+    def openFileDialog(self):
+        # Funkcja otwierająca okno dialogowe do wyboru plików
+        fileName, _ = QFileDialog.getOpenFileName(self, "Open File", "", "DXF Files (*.dxf)")
+        if fileName:
+            print(f"Selected file: {fileName}")
+            # Tutaj możesz dodać kod do wczytania i wyświetlenia pliku DXF
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
